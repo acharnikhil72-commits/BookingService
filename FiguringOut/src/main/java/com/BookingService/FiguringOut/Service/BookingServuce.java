@@ -1,7 +1,9 @@
 package com.BookingService.FiguringOut.Service;
 
+import java.util.List;
 import java.util.UUID;
 
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import com.BookingService.FiguringOut.EventServiceClient;
@@ -16,7 +18,8 @@ public class BookingServuce {
 
     }
 
-    public ReservationResponse ReserveEvent(UUID eventId, java.util.List<String> requestedSeats) {
+    @Cacheable(value = "reservationCache", key = "#Booking") // need to add TTL as 10 mins
+    public ReservationResponse getBookingResponse(UUID eventId, List<String> requestedSeats) {
         ReservationResponse reservationResponse = eventServiceClient.ReserveEvent(eventId, requestedSeats);
         return reservationResponse;
     }
